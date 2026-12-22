@@ -1,0 +1,42 @@
+================================================================================
+TASK 1 – LOGIC & JUSTIFICATION
+================================================================================
+
+What the task asks
+------------------
+Design at least three meaningfully different algorithmic strategies for
+locating a registration number. Must include:
+  • at least one iterative approach
+  • at least one recursive approach
+  • basic idea, pseudocode, preprocessing, justification
+
+Why these three?
+----------------
+1. Linear Search (Iterative)
+   - Pure sequential scan, no data organisation needed.
+   - Represents the “brute-force / exhaustive search” design strategy.
+   - Chosen as the baseline that always works, even on unsorted data.
+
+2. Binary Search (Recursive)
+   - Classic divide-and-conquer strategy.
+   - Recursively halves the search space.
+   - Requires sorted data → forces us to account for preprocessing cost.
+   - Gives a clean recurrence that later tasks can solve with Master Theorem.
+
+3. Hash-Table Search
+   - Completely different paradigm: compute an address from the key.
+   - Expected constant-time lookup after linear preprocessing.
+   - Ideal when the same data set is queried many times (university setting).
+
+Diversity
+---------
+The three approaches belong to three distinct algorithm-design techniques:
+  Exhaustive search | Divide-and-conquer | Hashing
+None is merely an iterative/recursive variant of another.
+
+Preprocessing summary
+---------------------
+Linear  : none
+Binary  : sort once  → Θ(n log n)
+Hash    : build table → Θ(n) expected
+================================================================================

@@ -1,0 +1,39 @@
+================================================================================
+TASK 2 – IDENTIFY THE BASIC OPERATION
+================================================================================
+
+What the task asks
+------------------
+For each algorithm identify the basic operation that predominantly determines
+execution time, where it occurs, why it is appropriate, and how its count
+grows with n.
+
+------------------------------------------------------------
+1. LINEAR SEARCH
+------------------------------------------------------------
+Basic operation : comparison  A[i] == key
+Where it occurs : once in every iteration of the for-loop
+Why appropriate : every other statement (index increment, loop test) is O(1)
+                  and executed the same number of times; the comparison is
+                  the decisive “work” unit used in classic analysis.
+Growth with n   : best 1, average (n+1)/2, worst n  →  Θ(n)
+
+------------------------------------------------------------
+2. BINARY SEARCH (Recursive)
+------------------------------------------------------------
+Basic operation : comparison of A[mid] with key
+Where it occurs : exactly once at every recursive level
+Why appropriate : the recursive call tree is a single path of length ≤ log n;
+                  each node performs one key comparison.
+Growth with n   : at most ⌊log₂ n⌋ + 1 comparisons  →  Θ(log n)
+
+------------------------------------------------------------
+3. HASH-TABLE SEARCH
+------------------------------------------------------------
+Basic operation : hash-table probe / dictionary lookup
+Where it occurs : a single lookup statement
+Why appropriate : under uniform hashing the expected number of probes is
+                  constant; that probe is the dominant cost of a search.
+Growth with n   : expected O(1); worst-case O(n) only under pathological
+                  collisions (rare with a good hash function)
+================================================================================

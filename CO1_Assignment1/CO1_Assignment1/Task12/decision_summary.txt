@@ -1,0 +1,20 @@
+================================================================================
+TASK 12 – FINAL DECISION SUMMARY
+================================================================================
+
+Changed requirement
+  50 000 searches / hour
+  1 000 000 student records
+  New records added only once per day
+
+Decision:  RETAIN  the Hash-Table Search design
+
+Reason (one sentence)
+  Preprocessing is paid only once per day while every subsequent search is
+  expected constant time, exactly matching a high-search / low-update workload.
+
+Supporting numbers
+  Daily rebuild cost     ≈ 1 000 000 steps
+  Daily search cost      ≈ 1 200 000 steps
+  Combined daily cost    ≈ 2.2 million steps  (fraction of a second)
+================================================================================

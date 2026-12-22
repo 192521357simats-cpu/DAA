@@ -1,0 +1,39 @@
+================================================================================
+TASK 7 – SOLVE THE RECURRENCE RELATION
+================================================================================
+
+What the task asks
+------------------
+Solve T(n) = T(⌊n/2⌋) + 1, T(1) = 1 by an appropriate method, show steps,
+state the resulting complexity and interpret it.
+
+Method chosen: Master Theorem
+-----------------------------
+Why applicable?
+The recurrence matches the form T(n) = a T(n/b) + f(n)
+with a = 1, b = 2, f(n) = 1.
+
+Steps
+-----
+1. Compute log_b(a) = log₂(1) = 0
+2. Compare f(n) = 1 = O(n^0)
+3. Case 2 of the Master Theorem applies:
+      T(n) = Θ(n^{log_b a}  log n) = Θ(n^0 log n) = Θ(log n)
+
+(Alternative – Iteration / Unfolding)
+T(n) = 1 + T(n/2)
+     = 1 + 1 + T(n/4)
+     = 1 + 1 + … + 1   (k times) + T(n/2^k)
+When n/2^k = 1  →  k = log₂ n
+Therefore T(n) = log₂ n  →  Θ(log n)
+
+Result
+------
+T(n) = Θ(log n)
+
+Interpretation
+--------------
+Each time the database doubles in size, the recursive binary search performs
+only one additional comparison.  Consequently the algorithm stays efficient
+even when n grows to millions of student records.
+================================================================================

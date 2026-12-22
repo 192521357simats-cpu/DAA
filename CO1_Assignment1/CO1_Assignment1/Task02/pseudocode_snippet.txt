@@ -1,0 +1,23 @@
+================================================================================
+TASK 2 – WHERE THE BASIC OPERATION APPEARS (code snippets)
+================================================================================
+
+LINEAR SEARCH
+-------------
+for i in range(len(records)):
+    if records[i] == target:      <--- BASIC OPERATION (comparison)
+        return i
+
+BINARY SEARCH
+-------------
+mid = (low + high) // 2
+comps[0] += 1
+if records[mid] == target:        <--- BASIC OPERATION (comparison)
+    return mid, comps[0]
+elif records[mid] > target:       <--- also a comparison
+    ...
+
+HASH SEARCH
+-----------
+return table.get(target, -1)      <--- BASIC OPERATION (hash lookup)
+================================================================================

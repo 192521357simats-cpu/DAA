@@ -1,0 +1,47 @@
+================================================================================
+TASK 3 – DERIVE THE TIME-COMPLEXITY FUNCTION MATHEMATICALLY
+================================================================================
+
+What the task asks
+------------------
+For each approach derive the mathematical expression for running time,
+including preprocessing, showing operation counts and reasoning.
+
+------------------------------------------------------------
+1. LINEAR SEARCH
+------------------------------------------------------------
+Input size          : n (number of records)
+Basic-operation count
+  Best case         : 1          (key at first position)
+  Average case      : (n+1)/2    (uniform distribution)
+  Worst case        : n          (key absent or last)
+Preprocessing cost  : 0
+Overall             : T(n) = Θ(n)
+
+Derivation (worst case):
+  C(n) = C(n-1) + 1,  C(1) = 1
+  Unrolling → C(n) = n
+
+------------------------------------------------------------
+2. BINARY SEARCH
+------------------------------------------------------------
+After sorting, each call halves the problem:
+  T(n) = T(⌊n/2⌋) + 1 ,  T(1) = 1
+Unrolling:
+  T(n) = 1 + 1 + … + 1  (log₂ n times)  = Θ(log n)
+
+Preprocessing (sort, e.g. mergesort) : Θ(n log n)
+Total for one sort + S searches      : Θ(n log n + S log n)
+
+------------------------------------------------------------
+3. HASH-TABLE SEARCH
+------------------------------------------------------------
+Build table : n insertions, each expected O(1) → Θ(n)
+One search  : expected O(1) probe
+S searches after one build : Θ(n + S)
+
+Mathematical statement (average case):
+  T_build(n) = Θ(n)
+  T_search   = Θ(1)
+  T_total(n,S) = Θ(n + S)
+================================================================================
