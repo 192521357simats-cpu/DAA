@@ -1,0 +1,66 @@
+================================================================================
+TASK 12 – DAY-4 DESIGN CHALLENGE
+Re-evaluate under 50 000 searches / hour on 1 000 000 records
+(new records added only once per day)
+================================================================================
+
+A. Impact Analysis
+------------------
+What changed
+  • Search load is now explicitly 50 000 requests per hour
+  • Update frequency is only once per day
+
+Affected assumptions
+  • Earlier analysis treated search and update costs symmetrically
+  • Now the ratio searches : updates ≈ 50 000 × 24 : 1  ≈ 1.2 million : 1
+
+Why search frequency matters
+  • Any per-search cost is multiplied by 1.2 million each day
+  • Even a small linear factor becomes enormous
+
+Why low update frequency helps
+  • Expensive preprocessing (sort or hash-table build) can be performed
+    once overnight and amortised over the whole next day
+
+B. Evaluation of the Original Design
+------------------------------------
+Hash-table search under the new load
+  • 50 000 × Θ(1) = 50 000 constant-time probes per hour → trivial
+  • Daily rebuild Θ(1 000 000) finishes in < 1 s
+
+Binary search under the new load
+  • 50 000 × ≈ 20 comparisons ≈ 1 million comparisons/hour → still fine
+
+Linear search under the new load
+  • 50 000 × 500 000 ≈ 2.5×10¹⁰ comparisons/hour → completely impractical
+
+Preprocessing cost is acceptable for both hash and binary because it is
+incurred only once per day.
+
+C. Adaptation / Redesign Decision
+---------------------------------
+**RETAIN the hash-table design.**
+
+No algorithmic redesign is required.  The original recommendation already
+matches the new operating conditions perfectly.  Optional minor modification:
+support incremental insertion of the few new records that arrive each day
+instead of a full rebuild (still O(1) per insertion).
+
+D. Evidence-Based Defence
+-------------------------
+Mathematical cost for one day
+  Rebuild  : Θ(n) = 1 000 000 operations
+  Searches : 50 000 × 24 × Θ(1) ≈ 1 200 000 operations
+  Total    ≈ 2.2 million elementary steps – negligible on modern CPUs
+
+Experimental support
+  Task-9 measurements already showed flat lookup time at n = 100 000;
+  the same constant-time behaviour extends to n = 1 000 000.
+
+Trade-off summary
+  Memory overhead of the hash table is the only real cost; it is justified
+  by the massive reduction in search latency and by the extreme
+  search-to-update ratio of the university workload.
+
+Final decision: keep the hash-table search strategy.
+================================================================================

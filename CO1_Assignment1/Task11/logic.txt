@@ -1,0 +1,44 @@
+================================================================================
+TASK 11 – RECOMMEND AND DEFEND THE FINAL DESIGN
+================================================================================
+
+What the task asks
+------------------
+Recommend the most appropriate algorithmic solution, justify it with both
+mathematical analysis and experimental evidence, discuss preprocessing cost,
+trade-offs and practicality as the database grows.
+
+Recommendation
+--------------
+**Primary choice : Hash-Table Search**
+**Secondary choice: Binary Search on a sorted array**
+
+Why hash-table search?
+----------------------
+1. Theoretical efficiency
+   - Expected search cost Θ(1)
+   - Preprocessing Θ(n) paid only once (or once per day)
+
+2. Experimental evidence (Task 9)
+   - Measured lookup stays sub-microsecond from n = 1 000 to 100 000
+   - Linear search is already 10 000× slower at n = 100 000
+
+3. Application fit
+   - University staff issue far more search requests than insertions
+   - A daily rebuild of the hash table finishes in well under a second
+     for one million records on ordinary hardware
+
+Trade-offs / limitations
+------------------------
+• Extra memory proportional to n (hash table)
+• Theoretical worst-case O(n) under adversarial collisions
+  (mitigated by a good hash function and dynamic resizing)
+• Does not support ordered traversal; if range queries are later required,
+  a sorted array + binary search (or a balanced tree) should be kept as well
+
+Practicality at scale
+---------------------
+At 1 000 000 records the hash-table design still answers each query in
+essentially constant time, satisfying interactive response requirements
+while remaining simple to implement and maintain.
+================================================================================

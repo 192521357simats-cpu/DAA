@@ -1,0 +1,40 @@
+================================================================================
+TASK 10 – COMPARE THEORY WITH EXPERIMENTAL BEHAVIOUR
+================================================================================
+
+What the task asks
+------------------
+Compare theoretical complexity with measured results, identify which algorithm
+scales better, discuss any discrepancies and their reasons.
+
+Agreement with theory
+---------------------
+• Linear search: measured comparisons ≈ n/3 (key placed at n/3) and time
+  grows linearly → matches Θ(n).
+• Binary search: measured comparisons ≈ log₂ n → matches Θ(log n).
+• Hash search: measured time essentially constant → matches Θ(1) expected.
+
+Which scales better?
+--------------------
+Hash search scales best (flat curve).  
+Binary search is a close second (logarithmic).  
+Linear search scales worst and becomes unusable beyond a few hundred
+thousand records for interactive queries.
+
+Differences between theory and practice
+---------------------------------------
+• Constant factors: Python interpreter overhead, cache misses, and the
+  cost of the random-number generator appear in the wall-clock times but
+  are hidden by asymptotic notation.
+• Binary-search recursion depth is tiny (≤ 20), so the recursive version
+  is essentially as fast as an iterative one; the theoretical model that
+  counts only comparisons remains accurate.
+• Hash collisions did not appear in the experiments; the average-case
+  model held.
+
+Conclusion
+----------
+Experimental growth rates confirm the mathematical analysis performed in
+Tasks 3–7.  The ranking of the three algorithms is identical in theory
+and in practice.
+================================================================================

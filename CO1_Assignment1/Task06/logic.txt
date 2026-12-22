@@ -1,0 +1,33 @@
+================================================================================
+TASK 6 – FORMULATE THE RECURRENCE RELATION
+================================================================================
+
+What the task asks
+------------------
+For the recursive approach derive the recurrence directly from the algorithm,
+identifying every component.
+
+Algorithm under consideration: Recursive Binary Search
+
+Components extracted from the code
+----------------------------------
+• Original problem size          : n  (length of current interval)
+• Size of the single sub-problem : ⌊n/2⌋
+• Number of recursive calls      : 1
+• Work outside the recursive call: one key comparison  →  constant 1
+• Base case                      : when the interval is empty (low > high)
+                                   or contains a single element that is tested
+
+Recurrence
+----------
+T(n) = T(⌊n/2⌋) + 1 ,     n > 1
+T(1) = 1
+(or T(0) = 0 if the empty-interval base case is preferred)
+
+How the pieces produce the recurrence
+-------------------------------------
+At every invocation we perform exactly one comparison, then make a single
+recursive call on an interval whose size is at most half.  Adding the
+constant work to the cost of the half-size sub-problem yields the relation
+above.
+================================================================================

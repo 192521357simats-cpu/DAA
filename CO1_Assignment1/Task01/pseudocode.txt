@@ -1,0 +1,64 @@
+================================================================================
+TASK 1 – PSEUDOCODE FOR THREE ALGORITHMIC STRATEGIES
+================================================================================
+
+------------------------------------------------------------
+1. LINEAR SEARCH (Iterative)
+------------------------------------------------------------
+ALGORITHM LinearSearch(A[0..n-1], key)
+BEGIN
+    FOR i ← 0 TO n-1 DO
+        IF A[i] = key THEN          // basic operation
+            RETURN i
+        END IF
+    END FOR
+    RETURN -1
+END
+
+Preprocessing: NONE
+
+
+------------------------------------------------------------
+2. BINARY SEARCH (Recursive)
+------------------------------------------------------------
+ALGORITHM BinarySearch(A, key, low, high)
+BEGIN
+    IF low > high THEN
+        RETURN -1                   // base case
+    END IF
+    mid ← (low + high) DIV 2
+    IF A[mid] = key THEN            // basic operation
+        RETURN mid
+    ELSE IF A[mid] > key THEN
+        RETURN BinarySearch(A, key, low, mid-1)
+    ELSE
+        RETURN BinarySearch(A, key, mid+1, high)
+    END IF
+END
+
+Preprocessing: Sort A  →  cost Θ(n log n)
+
+
+------------------------------------------------------------
+3. HASH-TABLE SEARCH
+------------------------------------------------------------
+ALGORITHM BuildHashTable(A[0..n-1])
+BEGIN
+    CREATE empty hash table H
+    FOR i ← 0 TO n-1 DO
+        H[A[i]] ← i
+    END FOR
+    RETURN H
+END
+
+ALGORITHM HashSearch(H, key)
+BEGIN
+    IF key exists in H THEN         // basic operation (lookup)
+        RETURN H[key]
+    ELSE
+        RETURN -1
+    END IF
+END
+
+Preprocessing: BuildHashTable  →  expected Θ(n)
+================================================================================

@@ -1,0 +1,36 @@
+================================================================================
+TASK 5 – ASYMPTOTIC ANALYSIS
+================================================================================
+
+What the task asks
+------------------
+Express growth with O / Ω / Θ, interpret behaviour as n goes from
+1 000 → 1 000 000+, and compare the three approaches in the application context.
+
+------------------------------------------------------------
+ASYMPTOTIC BOUNDS
+------------------------------------------------------------
+Linear Search :  Θ(n)          (tight bound – best  Ω(1), worst O(n))
+Binary Search :  Θ(log n)      (after sorting)
+Hash Search   :  Θ(1) average, O(n) worst
+
+------------------------------------------------------------
+GROWTH FROM 1 000 TO 1 000 000 RECORDS
+------------------------------------------------------------
+n increases by a factor of 1 000.
+
+Linear  : work multiplies by ~1 000  →  becomes too slow for interactive use
+Binary  : log₂(1 000 000) ≈ 20, log₂(1 000) ≈ 10
+          only ~10 extra comparisons – still instantaneous
+Hash    : expected cost stays constant – ideal
+
+------------------------------------------------------------
+WHAT THIS MEANS FOR THE UNIVERSITY SYSTEM
+------------------------------------------------------------
+• At 1 000 records any of the three algorithms is acceptable.
+• At 100 000+ records linear search is already painful.
+• At 1 000 000 records only binary or hash search remain practical.
+• Because new records arrive only once per day, the Θ(n log n) or Θ(n)
+  preprocessing cost of binary/hash can be paid overnight and then
+  amortised over tens of thousands of daytime searches.
+================================================================================

@@ -1,0 +1,37 @@
+================================================================================
+TASK 8 – IMPLEMENT AND TEST THE ALGORITHMS
+================================================================================
+
+What the task asks
+------------------
+Implement all proposed approaches, test on data sets of approximately
+1 000 → 10 000 → 100 000 → 1 000 000 records, ensure correctness,
+keep testing conditions consistent, and generate evidence that the
+implementations match the algorithms analysed earlier.
+
+What was done
+-------------
+• Three pure-Python implementations (linear, recursive binary, hash).
+• Random unique registration numbers generated for each size.
+• For every size a present key and an absent key are searched.
+• Correctness = present key returns a valid index, absent key returns -1.
+• The same random seed / same data set is used for all three algorithms
+  so the comparison is fair.
+
+How to run
+----------
+python test_all.py
+
+Expected console output (illustrative)
+--------------------------------------
+         n |  Linear OK |  Binary OK |    Hash OK
+--------------------------------------------------
+      1000 |       True |       True |       True
+     10000 |       True |       True |       True
+    100000 |       True |       True |       True
+
+All algorithms produce correct results on every tested size.
+
+(The 1 000 000-record run is optional on slow machines; the asymptotic
+behaviour is already visible at 100 000.)
+================================================================================

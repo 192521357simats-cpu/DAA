@@ -1,0 +1,52 @@
+================================================================================
+TASK 4 – BEST, AVERAGE AND WORST-CASE BEHAVIOUR
+================================================================================
+
+What the task asks
+------------------
+Explain the input conditions that produce each case and how the operation
+count changes, with mathematical reasoning (not just a table of big-O).
+
+------------------------------------------------------------
+LINEAR SEARCH
+------------------------------------------------------------
+Best  : key is at index 0.
+        Only 1 comparison is performed.  C_best = 1
+
+Average: key is equally likely to be at any of the n positions,
+         or absent (often modelled as n+1 equally likely outcomes).
+         Expected comparisons = (n+1)/2
+
+Worst : key is absent, or sits at the last index.
+        All n elements are examined.  C_worst = n
+
+Why the difference?  The algorithm stops at the first match; the position
+of the match (or its absence) therefore directly determines the work.
+
+------------------------------------------------------------
+BINARY SEARCH
+------------------------------------------------------------
+Best  : the middle element of the whole array is the key.
+        1 comparison.  C_best = 1
+
+Average / Worst: the search path has length ⌊log₂ n⌋ + 1
+        whether the key is present or not (the last comparison
+        simply fails).  C = Θ(log n)
+
+Why almost no difference between average and worst?
+Because every path in the decision tree has nearly the same depth;
+the algorithm always discards half the remaining elements.
+
+------------------------------------------------------------
+HASH-TABLE SEARCH
+------------------------------------------------------------
+Best / Average: uniform hashing, constant load factor → expected O(1) probes.
+
+Worst: all keys collide into one chain → O(n) probes.
+        With a cryptographic-quality or well-seeded hash function and
+        dynamic resizing this case is astronomically unlikely.
+
+Why the gap?  The expected analysis relies on randomness of the hash
+function; the worst-case analysis assumes an adversary chooses keys
+that all map to the same bucket.
+================================================================================
